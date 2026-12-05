@@ -6,6 +6,17 @@ parameters:
         -
             message: '#Call to function method_exists\(\) with Doctrine\\ORM\\Configuration and ''enableNativeLazyObj#'
             path: tests/App/Doctrine.php
+        # Compatibility Doctrine ORM < 3.8 (Paginator is deprecated since ORM 3.7 - OffsetPaginator is used with ORM >= 3.8)
+        -
+            message: '#Call to function method_exists\(\) with .+OffsetPaginator.+ and ''getTotalCount'' will always evaluate to true#'
+            paths:
+                - src/Paginator/DoctrineORMPaginator.php
+                - src/Paginator/DoctrinePaginatorBuilder.php
+        -
+            message: '#of deprecated class Doctrine\\ORM\\Tools\\Pagination\\Paginator:#'
+            paths:
+                - src/Paginator/DoctrineORMPaginator.php
+                - src/Paginator/DoctrinePaginatorBuilder.php
 
     excludePaths:
         # Compatibility DBAL 3/4

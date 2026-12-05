@@ -15,7 +15,9 @@ namespace Ecommit\DoctrineUtils\Paginator;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\QueryBuilder;
+use Doctrine\ORM\Tools\Pagination\OffsetPaginator;
 use Doctrine\ORM\Tools\Pagination\Paginator;
+use Doctrine\ORM\Tools\Pagination\Window;
 use Ecommit\DoctrineUtils\QueryBuilderFilter;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\Options;
@@ -71,12 +73,24 @@ final class DoctrineORMPaginator extends AbstractDoctrinePaginator
 
         $byIdentifier = $this->getOption('by_identifier');
         if (null === $byIdentifier) {
-            $this->setOffsetAndLimit($queryBuilder);
             /** @var bool $fetchJoinCollection */
             $fetchJoinCollection = $this->getOption('fetch_join_collection');
             /** @var bool $simplifiedRequest */
             $simplifiedRequest = $this->getOption('simplified_request');
 
+            if (method_exists(OffsetPaginator::class, 'getTotalCount')) { // Doctrine ORM >= 3.8
+                /** @var int<1, max> $page */
+                $page = $this->getPage();
+                /** @var int<1, max> $maxPerPage */
+                $maxPerPage = $this->getMaxPerPage();
+
+                $doctrinePaginator = new OffsetPaginator($fetchJoinCollection, !$simplifiedRequest);
+
+                return $doctrinePaginator->paginate($queryBuilder, Window::fromPageNumberAndSize($page, $maxPerPage))->getIterator();
+            }
+
+            // @legacy Doctrine ORM < 3.8
+            $this->setOffsetAndLimit($queryBuilder);
             $doctrinePaginator = new Paginator($queryBuilder, $fetchJoinCollection);
             $doctrinePaginator->setUseOutputWalkers(!$simplifiedRequest);
 
@@ -86,11 +100,9 @@ final class DoctrineORMPaginator extends AbstractDoctrinePaginator
         $idsQueryBuilder = clone $queryBuilder;
         $idsQueryBuilder->select(\sprintf('DISTINCT %s as pk', $byIdentifier));
         $this->setOffsetAndLimit($idsQueryBuilder);
-        $doctrinePaginator = new Paginator($idsQueryBuilder, false);
-        $doctrinePaginator->setUseOutputWalkers(true);
-        /** @var array<array-key, array{pk: mixed}> $iterator */
-        $iterator = (array) $doctrinePaginator->getIterator();
-        $ids = array_map(static fn ($row): mixed => $row['pk'], $iterator);
+        /** @var array<array-key, array{pk: mixed}> $idsResult */
+        $idsResult = $idsQueryBuilder->getQuery()->getResult();
+        $ids = array_map(static fn ($row): mixed => $row['pk'], $idsResult);
 
         $resultsByIdsQueryBuilder = clone $queryBuilder;
         $resultsByIdsQueryBuilder->resetDQLPart('where');

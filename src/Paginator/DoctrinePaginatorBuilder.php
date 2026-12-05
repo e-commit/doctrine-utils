@@ -17,6 +17,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\QueryBuilder as QueryBuilderDBAL;
 use Doctrine\ORM\Query\ResultSetMapping;
 use Doctrine\ORM\QueryBuilder as QueryBuilderORM;
+use Doctrine\ORM\Tools\Pagination\OffsetPaginator;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\Exception\MissingOptionsException;
@@ -235,6 +236,15 @@ class DoctrinePaginatorBuilder
         if ('orm' === $options['behavior']) {
             $cloneQueryBuilder = clone $queryBuilder;
 
+            if (method_exists(OffsetPaginator::class, 'getTotalCount')) { // Doctrine ORM >= 3.8
+                $doctrinePaginator = new OffsetPaginator(useOutputWalkers: !$options['simplified_request']);
+                /** @var int<0, max> $count */
+                $count = $doctrinePaginator->getTotalCount($cloneQueryBuilder->getQuery());
+
+                return $count;
+            }
+
+            // @legacy Doctrine ORM < 3.8
             $doctrinePaginator = new Paginator($cloneQueryBuilder->getQuery());
             $doctrinePaginator->setUseOutputWalkers(!$options['simplified_request']);
             /** @var int<0, max> $count */
