@@ -17,6 +17,7 @@ use Ecommit\DoctrineUtils\Paginator\DoctrineDBALPaginator;
 use Ecommit\DoctrineUtils\Paginator\DoctrineORMPaginator;
 use Ecommit\DoctrineUtils\Paginator\DoctrinePaginatorBuilder;
 use Ecommit\DoctrineUtils\Tests\AbstractTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\Exception\MissingOptionsException;
 
@@ -33,9 +34,7 @@ class DoctrinePaginatorBuilderTest extends AbstractTestCase
         ]);
     }
 
-    /**
-     * @dataProvider getTestCountQueryBuilderDBALBadBehaviorProvider
-     */
+    #[DataProvider('getTestCountQueryBuilderDBALBadBehaviorProvider')]
     public function testCountQueryBuilderDBALBadBehavior(string $behavior): void
     {
         $this->expectException(InvalidOptionsException::class);
@@ -59,9 +58,7 @@ class DoctrinePaginatorBuilderTest extends AbstractTestCase
         ];
     }
 
-    /**
-     * @dataProvider getTestCountQueryBuilderORMBadBehaviorProvider
-     */
+    #[DataProvider('getTestCountQueryBuilderORMBadBehaviorProvider')]
     public function testCountQueryBuilderORMBadBehavior(string $behavior): void
     {
         $this->expectException(InvalidOptionsException::class);
@@ -168,9 +165,7 @@ class DoctrinePaginatorBuilderTest extends AbstractTestCase
         ]);
     }
 
-    /**
-     * @dataProvider getTestCountQueryBuilderORMAliasOptionNotAllowedProvider
-     */
+    #[DataProvider('getTestCountQueryBuilderORMAliasOptionNotAllowedProvider')]
     public function testCountQueryBuilderORMAliasOptionNotAllowed(string $behavior): void
     {
         $this->expectException(InvalidOptionsException::class);
@@ -260,9 +255,7 @@ class DoctrinePaginatorBuilderTest extends AbstractTestCase
         ]);
     }
 
-    /**
-     * @dataProvider getTestCountQueryBuilderORMAliasOptionNotAllowedProvider
-     */
+    #[DataProvider('getTestCountQueryBuilderORMAliasOptionNotAllowedProvider')]
     public function testCountQueryBuilderORMDistinctAliasOptionNotAllowed(string $behavior): void
     {
         $this->expectException(InvalidOptionsException::class);
@@ -311,9 +304,7 @@ class DoctrinePaginatorBuilderTest extends AbstractTestCase
         ]);
     }
 
-    /**
-     * @dataProvider getTestCountQueryBuilderORMSimplifiedRequestOptionNotAllowedProvider
-     */
+    #[DataProvider('getTestCountQueryBuilderORMSimplifiedRequestOptionNotAllowedProvider')]
     public function testCountQueryBuilderORMSimplifiedRequestOptionNotAllowed(string $behavior): void
     {
         $this->expectException(InvalidOptionsException::class);

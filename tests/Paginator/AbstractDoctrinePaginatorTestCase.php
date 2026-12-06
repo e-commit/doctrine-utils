@@ -19,6 +19,7 @@ use Ecommit\DoctrineUtils\Paginator\AbstractDoctrinePaginator;
 use Ecommit\DoctrineUtils\Paginator\DoctrineDBALPaginator;
 use Ecommit\DoctrineUtils\Paginator\DoctrineORMPaginator;
 use Ecommit\DoctrineUtils\Tests\AbstractTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\Exception\MissingOptionsException;
 
@@ -116,9 +117,7 @@ abstract class AbstractDoctrinePaginatorTestCase extends AbstractTestCase
         return $options;
     }
 
-    /**
-     * @dataProvider getTestCountProvider
-     */
+    #[DataProvider('getTestCountProvider')]
     public function testCount(mixed $page, int $maxPerPage, ?\Closure $queryBuilderUpdater, int $expectedValue): void
     {
         $queryBuilder = $this->getDefaultQueryBuilder();
@@ -200,9 +199,8 @@ abstract class AbstractDoctrinePaginatorTestCase extends AbstractTestCase
 
     /**
      * @param int[] $expectedIds
-     *
-     * @dataProvider getTestItereatorWithoutIdentiferOptionProvider
      */
+    #[DataProvider('getTestItereatorWithoutIdentiferOptionProvider')]
     public function testItereatorWithoutByIdentiferOption(mixed $page, int $maxPerPage, array $expectedIds, string $expectedRegexSql): void
     {
         $queryBuilder = $this->getDefaultQueryBuilder();

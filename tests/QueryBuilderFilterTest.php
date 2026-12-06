@@ -15,6 +15,7 @@ namespace Ecommit\DoctrineUtils\Tests;
 
 use Doctrine\DBAL\Result;
 use Ecommit\DoctrineUtils\QueryBuilderFilter;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class QueryBuilderFilterTest extends AbstractTestCase
 {
@@ -40,9 +41,8 @@ class QueryBuilderFilterTest extends AbstractTestCase
      * @param QueryBuilderFilter::SELECT_* $filterSign
      * @param int[]                        $filterValues
      * @param int[]                        $expectedIds
-     *
-     * @dataProvider getTestAddMultiFilterProvider
      */
+    #[DataProvider('getTestAddMultiFilterProvider')]
     public function testAddMultiFilterDBAL(string $filterSign, array $filterValues, array $expectedIds, int $expectedCountParameters): void
     {
         $queryBuilder = $this->createDefaultQueryBuilderDBAL();
@@ -59,9 +59,8 @@ class QueryBuilderFilterTest extends AbstractTestCase
      * @param QueryBuilderFilter::SELECT_* $filterSign
      * @param int[]                        $filterValues
      * @param int[]                        $expectedIds
-     *
-     * @dataProvider getTestAddMultiFilterProvider
      */
+    #[DataProvider('getTestAddMultiFilterProvider')]
     public function testAddMultiFilterORM(string $filterSign, array $filterValues, array $expectedIds, int $expectedCountParameters): void
     {
         $queryBuilder = $this->createDefaultQueryBuilderORM();
@@ -156,9 +155,8 @@ class QueryBuilderFilterTest extends AbstractTestCase
      * @param QueryBuilderFilter::SELECT_* $restricSign
      * @param int[]                        $restrictValues
      * @param int[]                        $expectedIds
-     *
-     * @dataProvider getTestAddMultiFilterWithRestrictValuesProvider
      */
+    #[DataProvider('getTestAddMultiFilterWithRestrictValuesProvider')]
     public function testAddMultiFilterWithRestrictValuesDBAL(string $filterSign, array $filterValues, string $restricSign, array $restrictValues, array $expectedIds): void
     {
         $queryBuilder = $this->createDefaultQueryBuilderDBAL();
@@ -176,9 +174,8 @@ class QueryBuilderFilterTest extends AbstractTestCase
      * @param QueryBuilderFilter::SELECT_* $restricSign
      * @param int[]                        $restrictValues
      * @param int[]                        $expectedIds
-     *
-     * @dataProvider getTestAddMultiFilterWithRestrictValuesProvider
      */
+    #[DataProvider('getTestAddMultiFilterWithRestrictValuesProvider')]
     public function testAddMultiFilterWithRestrictValuesORM(string $filterSign, array $filterValues, string $restricSign, array $restrictValues, array $expectedIds): void
     {
         $queryBuilder = $this->createDefaultQueryBuilderORM();
@@ -321,9 +318,8 @@ class QueryBuilderFilterTest extends AbstractTestCase
 
     /**
      * @param int[] $expectedIds
-     *
-     * @dataProvider getTestAddEqualFilterProvider
      */
+    #[DataProvider('getTestAddEqualFilterProvider')]
     public function testAddEqualFilterDBAL(bool $equal, mixed $value, array $expectedIds, int $expectedCountParameters): void
     {
         $queryBuilder = $this->createDefaultQueryBuilderDBAL();
@@ -338,9 +334,8 @@ class QueryBuilderFilterTest extends AbstractTestCase
 
     /**
      * @param int[] $expectedIds
-     *
-     * @dataProvider getTestAddEqualFilterProvider
      */
+    #[DataProvider('getTestAddEqualFilterProvider')]
     public function testAddEqualFilterORM(bool $equal, mixed $value, array $expectedIds, int $expectedCountParameters): void
     {
         $queryBuilder = $this->createDefaultQueryBuilderORM();
@@ -377,9 +372,8 @@ class QueryBuilderFilterTest extends AbstractTestCase
     /**
      * @param '<'|'>'|'<='|'>=' $sign
      * @param int[]             $expectedIds
-     *
-     * @dataProvider getTestAddComparatorFilterProvider
      */
+    #[DataProvider('getTestAddComparatorFilterProvider')]
     public function testAddComparatorFilterDBAL(string $sign, mixed $value, array $expectedIds, int $expectedCountParameters): void
     {
         $queryBuilder = $this->createDefaultQueryBuilderDBAL();
@@ -395,9 +389,8 @@ class QueryBuilderFilterTest extends AbstractTestCase
     /**
      * @param '<'|'>'|'<='|'>=' $sign
      * @param int[]             $expectedIds
-     *
-     * @dataProvider getTestAddComparatorFilterProvider
      */
+    #[DataProvider('getTestAddComparatorFilterProvider')]
     public function testAddComparatorFilterORM(string $sign, mixed $value, array $expectedIds, int $expectedCountParameters): void
     {
         $queryBuilder = $this->createDefaultQueryBuilderORM();
@@ -426,9 +419,8 @@ class QueryBuilderFilterTest extends AbstractTestCase
 
     /**
      * @param int[] $expectedIds
-     *
-     * @dataProvider getTestAddContainFilterProvider
      */
+    #[DataProvider('getTestAddContainFilterProvider')]
     public function testAddContainFilterDBAL(bool $contain, ?string $value, array $expectedIds, int $expectedCountParameters): void
     {
         $queryBuilder = $this->createDefaultQueryBuilderDBAL();
@@ -443,9 +435,8 @@ class QueryBuilderFilterTest extends AbstractTestCase
 
     /**
      * @param int[] $expectedIds
-     *
-     * @dataProvider getTestAddContainFilterProvider
      */
+    #[DataProvider('getTestAddContainFilterProvider')]
     public function testAddContainFilterORM(bool $contain, ?string $value, array $expectedIds, int $expectedCountParameters): void
     {
         $queryBuilder = $this->createDefaultQueryBuilderORM();

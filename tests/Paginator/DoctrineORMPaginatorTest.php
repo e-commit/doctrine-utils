@@ -17,6 +17,7 @@ use Doctrine\ORM\QueryBuilder as QueryBuilderORM;
 use Ecommit\DoctrineUtils\Paginator\AbstractDoctrinePaginator;
 use Ecommit\DoctrineUtils\Paginator\DoctrineORMPaginator;
 use Ecommit\DoctrineUtils\Paginator\DoctrinePaginatorBuilder;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 
 /**
@@ -30,9 +31,8 @@ class DoctrineORMPaginatorTest extends AbstractDoctrinePaginatorTestCase
     /**
      * @param array<string, mixed>                        $options
      * @param int<0, max>|CountOptionsWithoutQueryBuilder $countOptionsExpected
-     *
-     * @dataProvider getTestCopySimplifiedRequestToCountOptionProvider
      */
+    #[DataProvider('getTestCopySimplifiedRequestToCountOptionProvider')]
     public function testCopySimplifiedRequestToCountOption(array $options, mixed $countOptionsExpected): void
     {
         /** @var PaginatorOptions $options */
