@@ -7,8 +7,11 @@
 To install paginator with Composer just run :
 
 ```bash
-$ composer require ecommit/doctrine-utils
+$ composer require e-commit/doctrine-utils
 ```
+
+> **_NOTE:_** Before version 2.3.0, this package was named `ecommit/doctrine-utils` (same code and PHP namespace):
+> replace it with `e-commit/doctrine-utils` in your `composer.json`.
 
 
 ## Documentation ##

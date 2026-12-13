@@ -1,5 +1,5 @@
 {
-    "name": "ecommit/doctrine-utils",
+    "name": "e-commit/doctrine-utils",
     "description": "Doctrine utils.",
     "keywords": ["doctrine", "paginator", "filters"],
     "type": "library",
@@ -19,8 +19,11 @@
     "require": {
         "php": "^8.2",
         "doctrine/dbal": "^3.8|^4.0",
-        "ecommit/paginator": "^1.0",
+        "e-commit/paginator": "^1.5",
         "symfony/options-resolver": "^7.4|^8.1"
+    },
+    "replace": {
+        "ecommit/doctrine-utils": "self.version"
     },
     "require-dev": {
         "doctrine/orm": "*",

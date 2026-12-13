@@ -1,7 +1,7 @@
 <?php
 
 $fileHeaderComment = <<<COMMENT
-This file is part of the ecommit/doctrine-utils package.
+This file is part of the e-commit/doctrine-utils package.
 
 (c) E-commit <contact@e-commit.fr>
 
